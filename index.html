@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SpongeBob SquarePants Fan Guide</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@400;600&display=swap">
+<style>
+:root{
+  --bg:#fff8dc; --surface:#ffffff; --ink:#16324a; --muted:#4f6a80; --line:#f0dc8a;
+  --accent:#f2b705; --accent-ink:#16324a; --sea:#0a6fa8; --sea-deep:#06456b; --foam:#bfe9ff;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){--bg:#0b2236;--surface:#10324d;--ink:#eaf6ff;--muted:#9cc0d8;--line:#1f4e73;--accent:#ffd23f;--accent-ink:#0b2236;--sea:#0a6fa8;--sea-deep:#052f4a;--foam:#bfe9ff}
+}
+:root[data-theme="dark"]{--bg:#0b2236;--surface:#10324d;--ink:#eaf6ff;--muted:#9cc0d8;--line:#1f4e73;--accent:#ffd23f;--accent-ink:#0b2236;--sea:#0a6fa8;--sea-deep:#052f4a;--foam:#bfe9ff}
+html{scroll-padding-top:70px;scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 Nunito,system-ui,sans-serif}
+h1,h2,h3{font-family:Fredoka,"Trebuchet MS",sans-serif;line-height:1.1;margin:0}
+h2{font-size:clamp(2rem,5vw,2.8rem);font-weight:700;margin-bottom:.4em}
+p{max-width:62ch}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sea);outline-offset:3px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:3px solid var(--line);display:flex;align-items:center;gap:1rem;padding:.6rem 1.2rem}
+header b{font:700 1.4rem Fredoka,sans-serif;margin-right:auto}
+nav{display:flex;gap:1rem;overflow-x:auto}
+nav a{text-decoration:none;font-weight:600;white-space:nowrap}
+nav a:hover{color:var(--sea)}
+#theme{border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:.3rem .8rem;cursor:pointer;font:inherit}
+section{padding:4rem 1.2rem;max-width:1050px;margin:0 auto}
+.hero{position:relative;overflow:hidden;background:linear-gradient(var(--sea),var(--sea-deep));color:#fff;max-width:none;padding:3.5rem 1.2rem 4.5rem}
+.hero-in{position:relative;z-index:1;max-width:1050px;margin:0 auto;text-align:center}
+.hero h1{font-size:clamp(2.8rem,10vw,6.5rem);font-weight:700;color:var(--accent);text-shadow:0 4px 0 rgba(0,0,0,.25)}
+.hero p{margin:1rem auto 1.6rem;color:var(--foam)}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-ink);border:0;border-radius:999px;padding:.7rem 1.5rem;font:700 1.05rem Fredoka,sans-serif;cursor:pointer;text-decoration:none;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.btn:hover{filter:brightness(1.07)}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.pick{margin:1.6rem auto 0;max-width:420px;min-height:5.5rem}
+.pick b{display:block;font:700 1.8rem Fredoka,sans-serif;color:var(--accent)}
+.bubble{position:absolute;bottom:-40px;border-radius:50%;border:2px solid rgba(255,255,255,.55);background:rgba(255,255,255,.12);animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-640px);opacity:0}}
+.timeline{list-style:none;padding:0;margin:2rem 0 0;border-left:5px solid var(--accent)}
+.timeline li{padding:0 0 1.6rem 1.4rem;position:relative}
+.timeline li::before{content:"";position:absolute;left:-14px;top:.45rem;width:22px;height:22px;border-radius:50%;background:var(--bg);border:5px solid var(--sea)}
+.timeline h3{font-size:1.5rem}
+.timeline .yr{color:var(--sea);font-weight:600}
+.tools{display:flex;gap:.6rem;flex-wrap:wrap;margin:1rem 0 1.4rem}
+.tools input{flex:1;min-width:180px;padding:.6rem .9rem;border:2px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit}
+.chip{border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:.4rem 1rem;cursor:pointer;font:inherit}
+.chip[aria-pressed="true"]{background:var(--sea);color:#fff;border-color:var(--sea)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:1rem}
+.card{background:var(--surface);border:3px solid var(--line);border-radius:18px;padding:1rem;text-align:left;color:var(--ink);font:inherit;cursor:pointer}
+.card:hover,.card[aria-expanded="true"]{border-color:var(--sea)}
+.card h3{font-size:1.4rem}
+.card .sp{color:var(--muted);font-size:.9rem}
+.card .more{display:none;margin-top:.6rem;font-size:.95rem}
+.card[aria-expanded="true"] .more{display:block}
+.tag{display:inline-block;margin-top:.5rem;font-size:.8rem;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:0 .6rem}
+.empty{color:var(--muted)}
+.places{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1rem}
+.places div{border-left:6px solid var(--accent);padding:.2rem 0 .2rem 1rem}
+.places h3{font-size:1.4rem}
+.places p{margin:.2rem 0 0;color:var(--muted)}
+.quiz{background:var(--surface);border:3px solid var(--line);border-radius:20px;padding:1.4rem}
+.quiz h3{font-size:1.6rem;margin-bottom:.8rem}
+.opts{display:grid;gap:.6rem}
+.opt{text-align:left;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:.7rem 1rem;font:inherit;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--sea)}
+.opt.right{background:var(--sea);color:#fff;border-color:var(--sea)}
+.opt.wrong{border-color:#c0392b;text-decoration:line-through}
+.qmeta{color:var(--muted);margin-bottom:.4rem}
+footer{border-top:3px solid var(--line);padding:2rem 1.2rem;text-align:center;color:var(--muted);font-size:.9rem}
+footer p{margin:.3rem auto}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bubble{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <b>Bikini Bottom Guide</b>
+  <nav aria-label="Sections"><a href="#show">The show</a><a href="#cast">Residents</a><a href="#places">Places</a><a href="#quiz">Quiz</a></nav>
+  <button id="theme" aria-label="Toggle light and dark theme">Theme</button>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero-in">
+    <h1>SpongeBob SquarePants</h1>
+    <p>A cheerful sea sponge, his best friend, and a town under the ocean. This fan guide covers the show, its residents, and the places they call home.</p>
+    <a class="btn" href="#cast">Meet the residents</a>
+    <div class="pick" aria-live="polite">
+      <b id="pickName">Who’s around today?</b>
+      <span id="pickText">Press the button to spot a random resident.</span>
+    </div>
+    <button class="btn" id="spot" style="margin-top:.8rem">Spot a resident</button>
+  </div>
+</section>
+
+<section id="show">
+  <h2>The show and its spin-offs</h2>
+  <p>SpongeBob SquarePants was created by Stephen Hillenburg, a former marine biology teacher, and airs on Nickelodeon.</p>
+  <ol class="timeline">
+    <li><span class="yr">1999</span><h3>SpongeBob SquarePants</h3><p>The series debuts and follows SpongeBob’s days at the Krusty Krab and around Bikini Bottom.</p></li>
+    <li><span class="yr">2004</span><h3>The SpongeBob SquarePants Movie</h3><p>SpongeBob and Patrick leave town on a quest to recover something stolen from Mr. Krabs.</p></li>
+    <li><span class="yr">2015</span><h3>The SpongeBob Movie: Sponge Out of Water</h3><p>The gang crosses over into the human world.</p></li>
+    <li><span class="yr">2020</span><h3>The SpongeBob Movie: Sponge on the Run</h3><p>SpongeBob sets out to rescue his pet snail, Gary.</p></li>
+    <li><span class="yr">2021</span><h3>Spin-offs</h3><p>Kamp Koral: SpongeBob’s Under Years shows him as a kid, and The Patrick Star Show follows his best friend.</p></li>
+  </ol>
+</section>
+
+<section id="cast">
+  <h2>Residents of Bikini Bottom</h2>
+  <p>Search by name or filter by role. Select a card to read more.</p>
+  <div class="tools"><input id="search" type="search" placeholder="Search residents or species" aria-label="Search residents"></div>
+  <div class="tools" id="chips" role="group" aria-label="Filter by role"></div>
+  <div class="grid" id="grid"></div>
+  <p class="empty" id="empty" hidden>No resident matches. Clear the search or pick another filter.</p>
+</section>
+
+<section id="places">
+  <h2>Places to know</h2>
+  <div class="places">
+    <div><h3>Bikini Bottom</h3><p>The underwater town where nearly everyone lives and works.</p></div>
+    <div><h3>The Krusty Krab</h3><p>The fast-food restaurant where SpongeBob works as a fry cook.</p></div>
+    <div><h3>The Chum Bucket</h3><p>Plankton’s restaurant, across the street from his rival.</p></div>
+    <div><h3>Jellyfish Fields</h3><p>A meadow of jellyfish and SpongeBob’s favorite spot to relax.</p></div>
+    <div><h3>Goo Lagoon</h3><p>The town’s beach, with sand, surf and sunburn.</p></div>
+    <div><h3>Conch Street</h3><p>The street where SpongeBob, Patrick and Squidward all live.</p></div>
+  </div>
+</section>
+
+<section id="quiz">
+  <h2>Test your SpongeBob knowledge</h2>
+  <div class="quiz" id="quizBox"></div>
+</section>
+
+<footer>
+  <p>An unofficial fan project. SpongeBob SquarePants and its characters belong to Nickelodeon, Paramount and their respective owners.</p>
+</footer>
+
+<script>
+const CAST=[
+ {n:"SpongeBob SquarePants",s:"Sea sponge",t:"Lead",d:"An upbeat fry cook who loves his job and his friends."},
+ {n:"Patrick Star",s:"Starfish",t:"Lead",d:"SpongeBob’s best friend. Lives under a rock and rarely hurries."},
+ {n:"Squidward Tentacles",s:"Octopus",t:"Neighbor",d:"The Krusty Krab cashier, a clarinet player who wants peace and quiet."},
+ {n:"Mr. Krabs",s:"Crab",t:"Boss",d:"Owner of the Krusty Krab. Cares a great deal about money."},
+ {n:"Sandy Cheeks",s:"Squirrel",t:"Neighbor",d:"A scientist from Texas who lives in an air-filled dome."},
+ {n:"Plankton",s:"Plankton",t:"Rival",d:"Runs the Chum Bucket and keeps trying to get the Krabby Patty formula."},
+ {n:"Gary",s:"Sea snail",t:"Pet",d:"SpongeBob’s pet snail, who communicates by meowing."},
+ {n:"Mrs. Puff",s:"Pufferfish",t:"Neighbor",d:"The boating school teacher with the unlucky job of teaching SpongeBob."}
+];
+const $=s=>document.querySelector(s);
+const grid=$("#grid"),search=$("#search"),chips=$("#chips"),empty=$("#empty");
+let filter="All";
+
+["All","Lead","Neighbor","Boss","Rival","Pet"].forEach(f=>{
+  const b=document.createElement("button");
+  b.className="chip";b.textContent=f;b.setAttribute("aria-pressed",f==="All");
+  b.onclick=()=>{filter=f;[...chips.children].forEach(c=>c.setAttribute("aria-pressed",c===b));render()};
+  chips.appendChild(b);
+});
+function render(){
+  const q=search.value.trim().toLowerCase();
+  const list=CAST.filter(a=>(filter==="All"||a.t===filter)&&(a.n+" "+a.s).toLowerCase().includes(q));
+  grid.innerHTML="";
+  list.forEach(a=>{
+    const c=document.createElement("button");
+    c.className="card";c.setAttribute("aria-expanded","false");
+    c.innerHTML=`<h3>${a.n}</h3><div class="sp">${a.s}</div><span class="tag">${a.t}</span><div class="more">${a.d}</div>`;
+    c.onclick=()=>c.setAttribute("aria-expanded",c.getAttribute("aria-expanded")==="false");
+    grid.appendChild(c);
+  });
+  empty.hidden=list.length>0;
+}
+search.addEventListener("input",render);render();
+
+// Random resident in hero
+let last=-1;
+$("#spot").onclick=()=>{
+  let i;do{i=Math.floor(Math.random()*CAST.length)}while(i===last);last=i;
+  $("#pickName").textContent=CAST[i].n;$("#pickText").textContent=CAST[i].d;
+};
+
+// Bubbles in hero
+const hero=document.querySelector(".hero");
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
+  for(let i=0;i<14;i++){
+    const b=document.createElement("span");
+    const s=10+Math.random()*34;
+    b.className="bubble";
+    b.style.cssText=`width:${s}px;height:${s}px;left:${Math.random()*100}%;animation-duration:${6+Math.random()*8}s;animation-delay:${-Math.random()*10}s`;
+    hero.appendChild(b);
+  }
+}
+
+// Quiz
+const QS=[
+ {q:"Who created SpongeBob SquarePants?",o:["Stephen Hillenburg","Matt Groening","Butch Hartman","Craig McCracken"],a:0},
+ {q:"Where does SpongeBob work?",o:["The Chum Bucket","The Krusty Krab","Goo Lagoon","Boating school"],a:1},
+ {q:"What kind of animal is Patrick Star?",o:["Sea urchin","Jellyfish","Starfish","Sea cucumber"],a:2},
+ {q:"Which instrument does Squidward play?",o:["Clarinet","Trumpet","Guitar","Drums"],a:0},
+ {q:"What is Gary?",o:["A crab","A sea snail","A pufferfish","A seahorse"],a:1}
+];
+let qi=0,score=0;const box=$("#quizBox");
+function showQ(){
+  if(qi>=QS.length){
+    box.innerHTML=`<h3>You scored ${score} out of ${QS.length}</h3><p>${score===QS.length?"Perfect. You know Bikini Bottom well.":"Browse the residents above, then try again."}</p><button class="btn" id="again">Play again</button>`;
+    $("#again").onclick=()=>{qi=0;score=0;showQ()};return;
+  }
+  const Q=QS[qi];
+  box.innerHTML=`<div class="qmeta">Question ${qi+1} of ${QS.length}</div><h3>${Q.q}</h3><div class="opts"></div>`;
+  const wrap=box.querySelector(".opts");
+  Q.o.forEach((t,i)=>{
+    const b=document.createElement("button");b.className="opt";b.textContent=t;
+    b.onclick=()=>{
+      wrap.querySelectorAll(".opt").forEach((x,j)=>{x.disabled=true;if(j===Q.a)x.classList.add("right")});
+      if(i===Q.a)score++;else b.classList.add("wrong");
+      const n=document.createElement("button");n.className="btn";n.style.marginTop="1rem";
+      n.textContent=qi===QS.length-1?"See score":"Next question";
+      n.onclick=()=>{qi++;showQ()};box.appendChild(n);n.focus();
+    };
+    wrap.appendChild(b);
+  });
+}
+showQ();
+
+// Theme toggle (kept in memory only)
+$("#theme").onclick=()=>{
+  const r=document.documentElement;
+  const dark=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;
+  r.dataset.theme=dark?"light":"dark";
+};
+</script>
+</body>
+</html>
